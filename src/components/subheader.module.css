@@ -1,0 +1,81 @@
+/* SubHeader CSS Module */
+
+.wrapper {
+  width: 100%;
+  max-width: 1920px;
+  background-repeat: no-repeat;
+  background-position: center;
+  margin: 0 auto;
+}
+
+/* default padding matches the provided example; can be overridden via inline style if needed */
+.contentPadding {
+  padding: 137px 120px 46.5px 120px;
+}
+
+.inner {
+  width: 100%;
+  max-width: 1800px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  text-align: left;
+}
+
+.title {
+  margin: 0;
+  color: var(--color-text-white);
+  font-family: var(--font-serif);
+  font-size: var(--font-title-md);
+  font-weight: var(--fw-xl);
+  line-height: 1.4;
+  letter-spacing: -2px;
+}
+
+.description {
+  color: rgba(253, 253, 253, 0.60);
+  font-size: 20px;
+  font-weight: var(--fw-xl);
+  line-height: 1.4;
+  letter-spacing: -1px;
+  white-space: nowrap;
+  word-break: keep-all;
+  margin: 0;
+}
+
+
+@media (max-width: 1000px) {
+  .contentPadding {
+    padding: 110px 24px 40px 24px;
+  }
+
+  .inner {
+    padding: 35px 0 15px;
+    align-items: center;
+  }
+
+  .title {
+    font-size: var(--font-title-md);
+  }
+
+  .description {
+    font-size: 20px;
+    white-space: normal;
+  }
+}
+
+@media (max-width: 450px) {
+  .title {
+    font-size: 26px;
+  }
+
+  .description {
+    font-size: 18px;
+    text-align: center;
+  }
+
+  .contentPadding {
+    padding: 110px 16px 40px 16px;
+  }  
+}
+

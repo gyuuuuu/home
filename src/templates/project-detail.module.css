@@ -1,0 +1,245 @@
+/* Page container */
+.container {
+  width: 100%;
+  max-width: 1920px;
+  margin: 0 auto;
+  padding: 80px 120px;
+}
+
+.projectHeader {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 40px;
+}
+
+.title {
+  margin: 0;
+  color: var(--color-text);
+  font-size: var(--font-title-md);
+  font-weight: var(--fw-xl);
+  line-height: 1.4;
+  letter-spacing: -2px;
+}
+
+.date {
+  color: var(--color-subtitle);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0;
+  margin: 0;
+}
+
+/* Content area: image + detail side-by-side on PC, stacked on mobile */
+.contentRow {
+  padding: 40px 0;
+  display: grid;
+  grid-template-columns: minmax(0, 544px) 1fr; /* PC: image fixed to 544px, content fills */
+  gap: 40px;
+  align-items: start;
+  border-top: 1px solid hsla(0, 0%, 0%, 0.2);
+  border-bottom: 1px solid hsla(0, 0%, 0%, 0.2);
+}
+
+.imageBox {
+  width: 100%;
+}
+
+.image {
+  margin: 0;
+  width: 100%;
+  height: auto;            /* let aspect-ratio drive height */
+  aspect-ratio: 16 / 9;    /* 544x306 at 1920 container */
+  object-fit: cover;       /* fill nicely without distortion */
+  border-radius: 16px;
+}
+
+.detailBox {
+  min-width: 0; /* prevent overflow in grid */
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+/* Detail sections (left label, right list) */
+.sectionRow {
+  display: grid;
+  grid-template-columns: 130px 1fr;
+  gap: 80px;
+  align-items: start;
+  padding: 0 40px;
+}
+
+.sectionLeft {
+  display: flex;
+  flex-direction: column;
+  max-width: 130px;
+}
+
+.sectionTitle {
+  margin: 0;
+  color: var(--color-text);
+  font-size: 20px;
+  font-weight: var(--fw-xl);
+  line-height: 1.4;
+  letter-spacing: -1px;
+}
+
+.sectionSubtitle {
+  color: var(--color-subtitle);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.sectionRight {
+  min-width: 0;
+}
+
+.sectionContent {
+  margin-bottom: 4px;
+  position: relative;
+  color: #4A4F55;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0;
+  padding-left: calc(var(--dot-size) + 10px); /* space for custom dot */
+}
+
+.sectionList {
+  /* Reset default bullets so we can draw custom dots */
+  margin: 0;
+  padding-left: 0;
+  list-style: none;
+  --dot-size: 5px;         /* slightly smaller */
+  --dot-color: #17181B;    /* black dot to match design */
+  --dot-ring: transparent; /* no outer ring */
+}
+
+.sectionList li {
+  margin-bottom: 4px;
+  position: relative;
+  color: #4A4F55;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0;
+  padding-left: calc(var(--dot-size) + 10px); /* space for custom dot */
+}
+
+.sectionList li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.8em; /* vertically centers with line-height ~1.8 */
+  transform: translateY(-50%);
+  width: var(--dot-size);
+  height: var(--dot-size);
+  border-radius: 50%;
+  background: var(--dot-color);
+  box-shadow: 0 0 0 3px var(--dot-ring); /* soft ring around dot */
+}
+
+.tags {
+  display: flex;
+  gap: 10px;
+}
+
+.pager {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  align-self: stretch;
+  padding-top: 40px;
+}
+
+.pagerBtnBox {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.listBtnBox {
+  display: flex;
+  width: 100px;
+  padding: 12px 20px;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  border-radius: 10px;
+  background: var(--color-point);
+  color: var(--color-text-white);
+  line-height: 140%;
+  text-decoration: none;
+}
+
+.listBtnBox:hover {
+  background: #095123;
+  transition: var(--hover-transition);
+}
+
+/* fallback for environments preferring high contrast */
+@media (prefers-contrast: more) {
+  .sectionList {
+    --dot-ring: transparent;
+  }
+}
+
+@media (max-width: 1400px) {
+  .contentRow {
+    grid-template-columns: 1fr; /* stack: image on top, details below */
+  }
+
+  .sectionRow {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    padding: 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 40px 40px;
+  }
+
+  .detailBox {
+    gap: 40px;
+  }
+
+  .pagerBtnBox {
+    gap: 10px;
+  }
+
+  .title {
+    font-size: 32px;
+  }
+}
+
+@media (max-width: 450px) {
+  .container {
+    padding: 40px 16px;
+  }
+
+  .title {
+    font-size: 24px;
+  }
+
+  .sectionTitle {
+    font-size: 20px;
+  }
+
+  .sectionContent {
+    font-size: 16px;
+  }
+
+  .sectionList li {
+    font-size: 16px;
+  }
+
+  .listBtnBox {
+    width: auto;
+    height: 38px;
+  }  
+}
